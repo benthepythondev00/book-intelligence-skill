@@ -1,0 +1,47 @@
+{
+  "key": "/works/OL893414W",
+  "title": "Dune",
+  "subtitle": null,
+  "authors": [
+    "Frank Herbert"
+  ],
+  "author_keys": [
+    "OL79034A"
+  ],
+  "first_publish_year": 1965,
+  "edition_count": 155,
+  "ebook_access": "borrowable",
+  "has_fulltext": true,
+  "cover_id": 11481354,
+  "cover_url": "https://covers.openlibrary.org/b/id/11481354-M.jpg",
+  "isbn": [],
+  "languages": [
+    "heb",
+    "rum",
+    "tur",
+    "fre",
+    "spa",
+    "ger",
+    "ita",
+    "dut",
+    "gre",
+    "eng",
+    "por",
+    "rus",
+    "ukr",
+    "pol"
+  ],
+  "subjects": [],
+  "publishers": [],
+  "publish_places": [],
+  "number_of_pages_median": null,
+  "ratings_average": null,
+  "ratings_count": null,
+  "want_to_read_count": null,
+  "currently_reading_count": null,
+  "already_read_count": null,
+  "ia_collection": null,
+  "lending_edition": "OL10630547M",
+  "public_scan": false,
+  "scraped_at": "2026-12-16T20:02:10.875368+00:00"
+}

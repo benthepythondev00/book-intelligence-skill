@@ -1,0 +1,42 @@
+{
+  "actor": "benthepythondev/book-intelligence",
+  "actor_id": "OSsa1S3URuVUxJln4",
+  "name": "book-intelligence",
+  "title": "Open Library Book Intelligence",
+  "description": "Extract book metadata from Open Library's catalog of 20+ million books. Search by title, author, subject, or ISBN. Get cover images, ratings, edition counts, and publication data. Perfect for publishers, bookstores, libraries, app developers, and researchers.",
+  "categories": [
+    "DEVELOPER_TOOLS",
+    "OTHER",
+    "AI"
+  ],
+  "store_url": "https://apify.com/benthepythondev/book-intelligence",
+  "markdown_url": "https://apify.com/benthepythondev/book-intelligence.md",
+  "mcp_url": "https://mcp.apify.com/?tools=benthepythondev/book-intelligence",
+  "pricing_events": [
+    {
+      "event": "apify-actor-start",
+      "title": "Actor Start",
+      "prices_usd": {
+        "FREE": 5e-05,
+        "BRONZE": 4.5e-05,
+        "SILVER": 4.25e-05,
+        "GOLD": 4e-05
+      }
+    },
+    {
+      "event": "apify-default-dataset-item",
+      "title": "result",
+      "prices_usd": {
+        "FREE": 0.001,
+        "BRONZE": 0.0009,
+        "SILVER": 0.00085,
+        "GOLD": 0.0008
+      }
+    }
+  ],
+  "stats": {
+    "total_runs": 365,
+    "total_users": 11
+  },
+  "generated_from": "https://api.apify.com/v2/acts/benthepythondev~book-intelligence"
+}

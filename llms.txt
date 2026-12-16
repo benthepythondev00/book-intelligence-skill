@@ -1,0 +1,36 @@
+# Open Library Book Intelligence Agent Skill
+
+> Portable SKILL.md skill for Open Library book metadata, author records, subject listings and ISBN lookups through the Open Library Book Intelligence Apify Actor, with a standard-library CLI, local filters and exact cost caps.
+
+## Install
+
+- Command: `npx skills add benthepythondev00/book-intelligence-skill --skill book-intelligence -y`
+- Skill file: https://raw.githubusercontent.com/benthepythondev00/book-intelligence-skill/main/skills/book-intelligence/SKILL.md
+- Live Actor: https://apify.com/benthepythondev/book-intelligence
+- MCP endpoint: https://mcp.apify.com/?tools=benthepythondev/book-intelligence
+
+## What it does
+
+- Working modes: `search` (default, works with 26 fields), `by_subject` (works with 9 fields), `authors` (authors with 9 fields)
+- Inputs: `mode`, `query` (search text or ISBN; default dune in the bundled CLI), `title`, `author`, `subject`, `language`, `isbns`, `maxResults` (1 to 1000, schema default 100)
+- Search returns one JSON row per work: `key`, `title`, `subtitle`, `authors`, `author_keys`, `first_publish_year`, `edition_count`, `ebook_access`, `has_fulltext`, `cover_id`, `cover_url`, `isbn`, `languages`, `subjects`, `publishers`, `publish_places`, `number_of_pages_median`, `ratings_average`, `ratings_count`, `want_to_read_count`, `currently_reading_count`, `already_read_count`, `ia_collection`, `lending_edition`, `public_scan`, `scraped_at`
+- Source endpoints: `https://openlibrary.org/search.json`, `https://openlibrary.org/subjects/{subject}.json`, `https://openlibrary.org/search/authors.json`, `https://openlibrary.org/isbn/{isbn}.json` (public, no Open Library key)
+- Traps verified on 2026-12-16: empty input `{}` succeeds with 0 rows; `language` alone returns 0 rows; search rows return `[]` or `null` for `isbn`, `subjects`, `publishers`, `publish_places`, `number_of_pages_median`, ratings, reader counts, `subtitle` and `ia_collection` because the Actor does not send `fields=*`; valid ISBNs fail in `by_isbn` mode on Open Library's 302 redirect (use `search` with `query` set to the ISBN); `search` pages by 100 up to 1,000 rows (`dune` has 48,793 upstream matches); `by_subject` defaults to `science_fiction` and returns 0 rows with success for unknown subjects; `authors` defaults to `stephen king` and returns untruncated `alternate_names` (59 on the first row).
+- Bundled CLI: `skills/book-intelligence/scripts/query_book_intelligence.py` (standard library only, `--dry-run`, `--mode`, `--query`, `--title`, `--author`, `--subject`, `--language`, `--contains`, `--year-min`, `--year-max`, `--sort`)
+- Pricing: `$0.001` per row saved plus a `$0.00005` Actor Start event per GB on the Apify Free plan at 512 MB (`$1.00` per 1,000 results); paid plans pay `$0.0009` (Bronze), `$0.00085` (Silver) and `$0.0008` (Gold) per row, with start events of `$0.000045`, `$0.0000425` and `$0.00004`. The Store page displays `from $0.80 / 1,000 results`. Worst-case Free plan cap at 512 MB is `maxResults * $0.001 + $0.00005` (`$0.00305` for 3 rows, `$1.00005` for 1,000); cap each run with `maxTotalChargeUsd`. Default 4096 MB memory charges 4 start events.
+
+## Reference
+
+- Actor inputs: https://raw.githubusercontent.com/benthepythondev00/book-intelligence-skill/main/skills/book-intelligence/references/actor-inputs.md
+- Output fields: https://raw.githubusercontent.com/benthepythondev00/book-intelligence-skill/main/skills/book-intelligence/references/output-fields.md
+- Open Library API notes: https://raw.githubusercontent.com/benthepythondev00/book-intelligence-skill/main/skills/book-intelligence/references/openlibrary-api.md
+- Real search sample row: https://raw.githubusercontent.com/benthepythondev00/book-intelligence-skill/main/skills/book-intelligence/examples/real-sample-output.json
+- Real subject sample row: https://raw.githubusercontent.com/benthepythondev00/book-intelligence-skill/main/skills/book-intelligence/examples/real-sample-subject-output.json
+- Real author sample row: https://raw.githubusercontent.com/benthepythondev00/book-intelligence-skill/main/skills/book-intelligence/examples/real-sample-author-output.json
+- Repository: https://github.com/benthepythondev00/book-intelligence-skill
+
+## Attribution and rights
+
+Built by Ben (benthepythondev on Apify): https://apify.com/benthepythondev
+
+Open Library is an initiative of the Internet Archive. The Internet Archive does not assert any new copyright or other proprietary rights over material in the Open Library database, and notes that existing rights issues may apply on some contributions and in some jurisdictions. See https://openlibrary.org/developers/licensing and https://openlibrary.org/developers/api. This skill package is an independent wrapper maintained by `benthepythondev`, not an Internet Archive product.
